@@ -41,7 +41,7 @@ int	stack_size(t_node *stack)
 	return (i);
 }
 
-int	has_duplacate(t_node *stack)
+int	has_duplicate(t_node *stack)
 {
 	t_node	*next;
 	t_node	*compared;
@@ -73,4 +73,5 @@ void	free_stack(t_node **stack)
 		free(next);
 		next = tmp;
 	}
+	*stack = NULL;
 }
