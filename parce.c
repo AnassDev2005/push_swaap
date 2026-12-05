@@ -47,7 +47,7 @@ int	check_nums(char **numbers, t_node **a)
 	{
 		if (!is_valide(numbers[j]))
 			return (free_split(numbers));
-		num = ft_atoi(numbers[j++], &err);
+		num = ft_atoi_safe(numbers[j++], &err);
 		if (err == 1)
 			return (free_split(numbers));
 		node = new_node(num);
@@ -58,7 +58,7 @@ int	check_nums(char **numbers, t_node **a)
 	return (1);
 }
 
-int	valid_inputs(int argc, char **argv, t_node **a)
+int	valid_inputs(int argc, char **argv, t_ctx *ctx)
 {
 	char	**numbers;
 	int		i;
@@ -66,23 +66,27 @@ int	valid_inputs(int argc, char **argv, t_node **a)
 	i = 1;
 	while (i < argc)
 	{
+		if (is_flag(argv[i]))
+		{
+			if (!set_flag(argv[i++], ctx))
+				return (-1);
+			continue ;
+		}
 		numbers = ft_split(argv[i++], ' ');
 		if (!numbers)
 			return (free_split(numbers));
 		if (!numbers[0])
 			return (free_split(numbers));
-		if (check_nums(numbers, a) == -1)
+		if (check_nums(numbers, &ctx->a) == -1)
 			return (-1);
 		free_split(numbers);
 	}
-	if (has_duplicate(*a))
+	if (has_duplicate(ctx->a))
 		return (-1);
 	return (1);
 }
 
-int	parse_args(int argc, char **argv, t_node **a)
+int	parse_args(int argc, char **argv, t_ctx *ctx)
 {
-	if (argc == 1)
-		return (1);
-	return (valid_inputs(argc, argv, a));
+	return (valid_inputs(argc, argv, ctx));
 }

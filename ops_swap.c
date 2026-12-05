@@ -1,20 +1,23 @@
 #include "push_swap.h"
 
-void	sa(t_node **a)
+void	sa(t_ctx *ctx)
 {
-	swap(a);
+	swap(&ctx->a);
+	ctx->stats.sa++;
 	write(1, "sa\n", 3);
 }
 
-void	sb(t_node **b)
+void	sb(t_ctx *ctx)
 {
-	swap(b);
+	swap(&ctx->b);
+	ctx->stats.sb++;
 	write(1, "sb\n", 3);
 }
 
-void	ss(t_node **a, t_node **b)
+void	ss(t_ctx *ctx)
 {
-	swap(a);
-	swap(b);
+	swap(&ctx->a);
+	swap(&ctx->b);
+	ctx->stats.ss++;
 	write(1, "ss\n", 3);
 }

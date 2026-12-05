@@ -1,20 +1,23 @@
 #include "push_swap.h"
 
-void	rra(t_node **a)
+void	rra(t_ctx *ctx)
 {
-	reverse_rotate(a);
-	write(1, "rra\n", 3);
+	reverse_rotate(&ctx->a);
+	ctx->stats.rra++;
+	write(1, "rra\n", 4);
 }
 
-void	rrb(t_node **b)
+void	rrb(t_ctx *ctx)
 {
-	reverse_rotate(b);
-	write(1, "rrb\n", 3);
+	reverse_rotate(&ctx->b);
+	ctx->stats.rrb++;
+	write(1, "rrb\n", 4);
 }
 
-void	rrr(t_node **a, t_node **b)
+void	rrr(t_ctx *ctx)
 {
-	reverse_rotate(a);
-	reverse_rotate(b);
-	write(1, "rrr\n", 3);
+	reverse_rotate(&ctx->a);
+	reverse_rotate(&ctx->b);
+	ctx->stats.rrr++;
+	write(1, "rrr\n", 4);
 }

@@ -1,13 +1,15 @@
 #include "push_swap.h"
 
-void	pa(t_node **b, t_node **a)
+void	pa(t_ctx *ctx)
 {
-	push(b, a);
+	push(&ctx->b, &ctx->a);
+	ctx->stats.pa++;
 	write(1, "pa\n", 3);
 }
 
-void	pb(t_node **a, t_node **b)
+void	pb(t_ctx *ctx)
 {
-	push(a, b);
+	push(&ctx->a, &ctx->b);
+	ctx->stats.pb++;
 	write(1, "pb\n", 3);
 }

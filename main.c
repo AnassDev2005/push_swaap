@@ -1,24 +1,41 @@
 #include "push_swap.h"
+#include <stdio.h>
 
-void	error_exit(t_node **a, t_node **b)
+void	error_exit(t_ctx *ctx)
 {
-	free_stack(a);
-	free_stack(b);
-	write(2, "error\n", 6);
+	free_stack(&ctx->a);
+	free_stack(&ctx->b);
+	write(2, "Error\n", 6);
 	exit(1);
+}
+
+void	init_ctx(t_ctx *ctx)
+{
+	ctx->a = NULL;
+	ctx->b = NULL;
+	ctx->strategy = 0;
+	ctx->bench = 0;
+	ctx->disorder = 0.0;
+	ft_bzero(&ctx->stats, sizeof(ctx->stats));
 }
 
 int	main(int argc, char **argv)
 {
-	t_node	*a;
-	t_node	*b;
+	t_ctx	ctx;
 
-	a = NULL;
-	b = NULL;
+	init_ctx(&ctx);
 	if (argc < 2)
 		return (0);
-	if (parse_args(argc, argv, &a) == -1)
-		error_exit(&a, &b);
-	free_stack(&a);
+	if (parse_args(argc, argv, &ctx) == -1)
+		error_exit(&ctx);
+	if (ctx.a)
+	{
+		ft_index(ctx.a);
+		ctx.disorder = compute_disorder(ctx.a);
+	}
+	printf("%d\n", find_min_pos(ctx.a));
+	printf("%d\n", find_max_pos(ctx.a));
+	free_stack(&ctx.a);
+	free_stack(&ctx.b);
 	return (0);
 }

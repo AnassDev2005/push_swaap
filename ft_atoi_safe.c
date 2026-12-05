@@ -1,6 +1,6 @@
 #include "push_swap.h"
 
-int	ft_atoi(char *str, int *error)
+int	ft_atoi_safe(char *str, int *error)
 {
 	int		i;
 	int		sign;
