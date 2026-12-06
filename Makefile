@@ -19,12 +19,12 @@ SRC       = main.c \
             ops_rev_rotate.c \
             ops_swap.c\
 						sort_utils.c \
-#            sort_small.c \
-#            sort_simple.c \
-#            sort_medium.c \
-#            sort_complex.c \
-#            sort_adaptive.c \
-#            bench.c
+						sort_simple.c \
+            sort_complex.c \
+            sort_medium.c \
+            sort_adaptive.c \
+            bench.c \
+						bench_utils.c
 
 OBJ       = $(SRC:.c=.o)
 

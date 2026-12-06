@@ -4,7 +4,10 @@
 # include "libft/libft.h"
 # include <stdlib.h>
 # include <unistd.h>
-
+# define ADAPTIVE 0
+# define SIMPLE 1
+# define MEDIUM 2
+# define COMPLEX 3
 typedef struct s_node
 {
 	int				num;
@@ -34,6 +37,7 @@ typedef struct s_ctx
 	t_stats			stats;
 	int				strategy;
 	int				bench;
+	int				used;
 	double			disorder;
 }					t_ctx;
 
@@ -64,5 +68,22 @@ int					is_flag(char *arg);
 int					set_flag(char *arg, t_ctx *ctx);
 int					find_min_pos(t_node *s);
 int					find_max_pos(t_node *s);
+void				ra(t_ctx *ctx);
+void				rb(t_ctx *ctx);
+void				rr(t_ctx *ctx);
+void				rra(t_ctx *ctx);
+void				rrb(t_ctx *ctx);
+void				rrr(t_ctx *ctx);
+void				pa(t_ctx *ctx);
+void				pb(t_ctx *ctx);
+void				rotate_a_to_top(t_ctx *ctx, int pos);
+void				rotate_b_to_top(t_ctx *ctx, int pos);
+void				sort_simple(t_ctx *ctx);
+void				sort_complex(t_ctx *ctx);
+void				sort_medium(t_ctx *ctx);
+void				run_sort(t_ctx *ctx);
+void				put_line(char *label, int n);
+void				print_counts(t_stats *s);
+void				print_bench(t_ctx *ctx);
 
 #endif /* ifndef PUSH_SWAP_H */

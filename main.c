@@ -1,5 +1,4 @@
 #include "push_swap.h"
-#include <stdio.h>
 
 void	error_exit(t_ctx *ctx)
 {
@@ -14,6 +13,7 @@ void	init_ctx(t_ctx *ctx)
 	ctx->a = NULL;
 	ctx->b = NULL;
 	ctx->strategy = 0;
+	ctx->used = 0;
 	ctx->bench = 0;
 	ctx->disorder = 0.0;
 	ft_bzero(&ctx->stats, sizeof(ctx->stats));
@@ -32,9 +32,11 @@ int	main(int argc, char **argv)
 	{
 		ft_index(ctx.a);
 		ctx.disorder = compute_disorder(ctx.a);
+		if (!is_sorted(ctx.a))
+			run_sort(&ctx);
+		if (ctx.bench)
+			print_bench(&ctx);
 	}
-	printf("%d\n", find_min_pos(ctx.a));
-	printf("%d\n", find_max_pos(ctx.a));
 	free_stack(&ctx.a);
 	free_stack(&ctx.b);
 	return (0);

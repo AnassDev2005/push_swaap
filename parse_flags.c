@@ -8,13 +8,13 @@ int	is_flag(char *arg)
 int	set_flag(char *arg, t_ctx *ctx)
 {
 	if (!ft_strncmp(arg, "--simple", 9))
-		ctx->strategy = 1;
+		ctx->strategy = SIMPLE;
 	else if (!ft_strncmp(arg, "--medium", 9))
-		ctx->strategy = 2;
+		ctx->strategy = MEDIUM;
 	else if (!ft_strncmp(arg, "--complex", 10))
-		ctx->strategy = 3;
+		ctx->strategy = COMPLEX;
 	else if (!ft_strncmp(arg, "--adaptive", 11))
-		ctx->strategy = 0;
+		ctx->strategy = ADAPTIVE;
 	else if (!ft_strncmp(arg, "--bench", 8))
 		ctx->bench = 1;
 	else
